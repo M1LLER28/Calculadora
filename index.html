@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #121212;
+            color: #e0e0e0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .container {
+            background-color: #1e1e1e;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.5);
+            text-align: center;
+            width: 320px;
+            border: 1px solid #333;
+        }
+        h2 {
+            margin-top: 0;
+            color: #ffffff;
+        }
+        input {
+            width: 90%;
+            padding: 12px;
+            margin: 10px 0;
+            background-color: #2c2c2c;
+            border: 1px solid #444;
+            color: #fff;
+            border-radius: 6px;
+            font-size: 16px;
+            outline: none;
+        }
+        input:focus {
+            border-color: #007bff;
+        }
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-bottom: 20px;
+            margin-top: 10px;
+        }
+        button {
+            padding: 12px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 15px;
+            transition: background-color 0.3s;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        .nav-btn {
+            background-color: #28a745;
+            width: 100%;
+            font-weight: bold;
+        }
+        .nav-btn:hover {
+            background-color: #218838;
+        }
+        #resultado {
+            font-size: 1.3em;
+            font-weight: bold;
+            margin-bottom: 20px;
+            color: #4da3ff;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Calculadora</h2>
+        <input type="number" id="num1" placeholder="Primer número">
+        <input type="number" id="num2" placeholder="Segundo número">
+        <div class="buttons">
+            <button onclick="calcular('+')">Sumar</button>
+            <button onclick="calcular('-')">Restar</button>
+            <button onclick="calcular('*')">Multiplicar</button>
+            <button onclick="calcular('/')">Dividir</button>
+            <button onclick="calcular('^')">Potencia</button>
+            <button onclick="calcular('!')">Factorial (N1)</button>
+        </div>
+        <div id="resultado">Resultado: 0</div>
+        <button class="nav-btn" onclick="window.location.href='edad.html'">Ir a Calcular Edad</button>
+    </div>
+    <script>
+        function calcular(operacion) {
+            let n1 = parseFloat(document.getElementById('num1').value);
+            let n2 = parseFloat(document.getElementById('num2').value);
+            let res = 0;
+            
+            if (isNaN(n1)) n1 = 0;
+            if (isNaN(n2)) n2 = 0;
+            
+            switch (operacion) {
+                case '+': res = n1 + n2; break;
+                case '-': res = n1 - n2; break;
+                case '*': res = n1 * n2; break;
+                case '/': 
+                    if (n2 === 0) {
+                        document.getElementById('resultado').innerText = "Error: División por 0";
+                        return;
+                    }
+                    res = n1 / n2; 
+                    break;
+                case '^': res = Math.pow(n1, n2); break;
+                case '!': 
+                    if (n1 < 0) {
+                        document.getElementById('resultado').innerText = "Error: Factorial negativo";
+                        return;
+                    }
+                    res = 1;
+                    for (let i = 1; i <= Math.floor(n1); i++) {
+                        res *= i;
+                    }
+                    break;
+            }
+            document.getElementById('resultado').innerText = "Resultado: " + res;
+        }
+    </script>
+</body>
+</html>
